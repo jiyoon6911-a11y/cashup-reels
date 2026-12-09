@@ -1,0 +1,6 @@
+{
+  "name": "나 혼자만 캐시업 — 홍보 릴스 아카이브",
+  "description": "Kakao Bank × 나 혼자만 레벨업 '나 혼자만 캐시업' 26주 적금 홍보 릴스 영상, 기획 의도, 제작 과정 및 활용 밈 아카이브",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
