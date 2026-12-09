@@ -137,6 +137,7 @@ export const ReelsPlayer: React.FC<ReelsPlayerProps> = ({
                 ref={videoRef}
                 src={videoUrl}
                 poster={thumbnailUrl ?? CAMPAIGN_META.referenceImage}
+                preload="metadata"
                 playsInline
                 loop
                 muted={isMuted}

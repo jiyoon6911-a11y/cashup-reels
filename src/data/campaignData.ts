@@ -16,6 +16,7 @@ export const CAMPAIGN_META = {
   collaboration: 'Kakao Bank × 나 혼자만 레벨업',
   productName: '나 혼자만 캐시업',
   referenceImage: '/assets/aistudio/image_fd04e70b.png',
+  videoUrl: '/video.mp4',
   prototypeUrl: 'https://cashup-sololevel.vercel.app/',
   notionUrl: 'https://app.notion.com/p/Kakao-Bank-42189483772d80029f6deea15862ce08?source=copy_link',
 };

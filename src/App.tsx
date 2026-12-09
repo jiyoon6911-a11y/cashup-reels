@@ -26,11 +26,23 @@ export default function App() {
 
   useEffect(() => {
     let active = true;
-    loadVideoFromIndexedDb().then((savedFile) => {
+    (async () => {
+      try {
+        const res = await fetch(CAMPAIGN_META.videoUrl, {method: 'HEAD'});
+        const contentType = res.headers.get('content-type') || '';
+        if (active && res.ok && contentType.startsWith('video/')) {
+          setVideoUrl(CAMPAIGN_META.videoUrl);
+          return;
+        }
+      } catch {
+        // Ignore HEAD check errors and fall back to IndexedDB
+      }
+
+      const savedFile = await loadVideoFromIndexedDb();
       if (!active || !savedFile) return;
       const nextUrl = URL.createObjectURL(savedFile);
       setVideoUrl(nextUrl);
-    });
+    })();
     return () => {
       active = false;
     };
