@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React from 'react';
 import {ArrowUpRight, BookOpen, Layers} from 'lucide-react';
 import {
   CAMPAIGN_META,
@@ -7,64 +7,8 @@ import {
   PRODUCTION_STEPS,
 } from './data/campaignData';
 import {ReelsPlayer} from './components/ReelsPlayer';
-import {
-  loadVideoFromIndexedDb,
-  saveVideoToIndexedDb,
-} from './utils/videoStorage';
-
-const STORAGE_KEY_THUMBNAIL = 'cashup_manual_thumbnail_v2';
 
 export default function App() {
-  const [videoUrl, setVideoUrl] = useState<string | null>(null);
-  const [thumbnailUrl] = useState<string | null>(() => {
-    try {
-      return localStorage.getItem(STORAGE_KEY_THUMBNAIL);
-    } catch {
-      return null;
-    }
-  });
-
-  useEffect(() => {
-    let active = true;
-    (async () => {
-      try {
-        const res = await fetch(CAMPAIGN_META.videoUrl, {method: 'HEAD'});
-        const contentType = res.headers.get('content-type') || '';
-        if (active && res.ok && contentType.startsWith('video/')) {
-          setVideoUrl(CAMPAIGN_META.videoUrl);
-          return;
-        }
-      } catch {
-        // Ignore HEAD check errors and fall back to IndexedDB
-      }
-
-      const savedFile = await loadVideoFromIndexedDb();
-      if (!active || !savedFile) return;
-      const nextUrl = URL.createObjectURL(savedFile);
-      setVideoUrl(nextUrl);
-    })();
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  useEffect(() => {
-    return () => {
-      if (videoUrl && videoUrl.startsWith('blob:')) {
-        URL.revokeObjectURL(videoUrl);
-      }
-    };
-  }, [videoUrl]);
-
-  const handleSelectVideo = (file: File) => {
-    if (videoUrl && videoUrl.startsWith('blob:')) {
-      URL.revokeObjectURL(videoUrl);
-    }
-    const nextUrl = URL.createObjectURL(file);
-    setVideoUrl(nextUrl);
-    void saveVideoToIndexedDb(file);
-  };
-
   return (
     <div className="min-h-screen bg-[#06080F] text-[#E6ECF8] system-grid-bg">
       {/* Main Split Workspace */}
@@ -75,11 +19,7 @@ export default function App() {
         <div className="flex flex-col lg:flex-row lg:items-start gap-12 xl:gap-16">
           {/* LEFT COLUMN: Sticky 9:16 Reels Video Showcase */}
           <aside className="w-full max-w-[420px] mx-auto lg:mx-0 lg:w-[390px] xl:w-[420px] shrink-0 lg:sticky lg:top-10">
-            <ReelsPlayer
-              videoUrl={videoUrl}
-              thumbnailUrl={thumbnailUrl}
-              onSelectVideo={handleSelectVideo}
-            />
+            <ReelsPlayer />
           </aside>
 
           {/* RIGHT COLUMN: Exact Editorial Text & External Links */}
